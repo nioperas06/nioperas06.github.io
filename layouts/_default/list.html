@@ -1,0 +1,50 @@
+
+{{ define "main" }}
+
+<div class="st-archive">
+
+  <header class="st-archive-header">
+    <h1>{{ .Title }}</h1>
+
+    {{ with .Description }}
+    <p>{{ . }}</p>
+    {{ end }}
+  </header>
+
+  {{ $pages := .RegularPages.ByDate.Reverse }}
+
+  {{ if gt (len $pages) 0 }}
+  <ul class="st-list st-archive-list">
+
+    {{ range $pages }}
+    <li>
+      <div class="st-line">
+
+        <a class="st-link" href="{{ .RelPermalink }}">
+          <span class="st-primary">
+            <span class="st-name">{{ .LinkTitle }}</span>
+          </span>
+
+          {{ with .Description }}
+          <span class="st-description">{{ . }}</span>
+          {{ end }}
+        </a>
+
+        {{ if eq .Section "posts" }}
+        <time class="st-when" datetime="{{ .Date.Format "2006-01-02" }}">
+          {{ .Date | time.Format "Jan 2006" }}
+        </time>
+        {{ end }}
+
+      </div>
+    </li>
+    {{ end }}
+
+  </ul>
+  {{ else }}
+  <p class="st-archive-empty">Nothing published yet.</p>
+  {{ end }}
+
+</div>
+
+{{ end }}

@@ -1,0 +1,44 @@
+baseURL = 'https://juniorgantin.dev/'
+locale = 'en-US'
+timeZone = 'Europe/Berlin'
+title = 'Junior Gantin'
+enableRobotsTXT = true
+disableKinds = ['taxonomy', 'term']
+
+[params]
+description = 'Personal website of Junior Gantin, software engineer in Hamburg, Germany.'
+
+# Work experience
+
+[[params.work]]
+company = 'SCAYLE Payments'
+role = 'Senior Software Engineer'
+period = 'Apr 2026 – Present'
+description = 'Payment solutions for online commerce.'
+url = 'https://www.scayle.com/platform/ecommerce-payments/'
+
+[[params.work]]
+company = 'Moneco (YC S22)'
+role = 'Software Engineer'
+period = 'Jul 2022 – Mar 2026'
+description = 'A digital banking app using stablecoins.'
+url = 'https://www.ycombinator.com/companies/moneco'
+
+[[params.work]]
+company = 'AECOM'
+role = 'Software Engineer'
+description = 'Infrastructure consulting and engineering.'
+period = 'Mar 2019 – Jun 2022'
+url = 'https://aecom.com/'
+
+[[params.social]]
+name = 'LinkedIn'
+url = 'https://www.linkedin.com/in/juniorgantin/'
+
+[[params.social]]
+name = 'GitHub'
+url = 'https://github.com/nioperas06'
+
+[[params.social]]
+name = 'X'
+url = 'https://x.com/jgantindev'

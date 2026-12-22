@@ -1,0 +1,98 @@
+
+{{ define "main" }}
+
+<div class="st-work">
+
+  {{/* Introduction */}}
+  <section class="st-intro">
+    <p>I work as a software engineer. Here you'll find some of my projects, things I've written, and things I'm learning.</p>
+  </section>
+
+  {{/* Experience */}}
+  {{ with site.Params.work }}
+  <section class="st-section" aria-labelledby="experience-heading">
+    <h2 class="st-label" id="experience-heading">Experience</h2>
+
+    <ul class="st-list">
+      {{ range . }}
+      <li>
+        <div class="st-line">
+          <a class="st-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+            <span class="st-primary">
+              <span class="st-name">{{ .company }}</span><span class="st-comma">, </span><span class="st-note">{{ .role }}</span>
+            </span>
+
+            {{ with .description }}
+            <span class="st-description">{{ . }}</span>
+            {{ end }}
+          </a>
+
+          {{ with .period }}
+          <time class="st-when">{{ . }}</time>
+          {{ end }}
+        </div>
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+
+    {{/* Posts: latest 3 */}}
+  {{ $posts := where site.RegularPages "Section" "posts" }}
+
+  {{ if gt (len $posts) 0 }}
+  <section class="st-section" aria-labelledby="posts-heading">
+    <h2 class="st-label" id="posts-heading">Posts</h2>
+
+    <div class="st-section-content">
+      <ul class="st-list">
+        {{ range first 3 (sort $posts "Date" "desc") }}
+        <li>
+          <div class="st-line">
+            <a class="st-link" href="{{ .RelPermalink }}">
+              <span class="st-primary">
+                <span class="st-name">{{ .LinkTitle }}</span>
+              </span>
+
+              {{ with .Description }}
+              <span class="st-description">{{ . }}</span>
+              {{ end }}
+            </a>
+
+            <time class="st-when" datetime="{{ .Date.Format "2006-01-02" }}">
+              {{ .Date | time.Format "Jan 2006" }}
+            </time>
+          </div>
+        </li>
+        {{ end }}
+      </ul>
+
+      <a class="st-view-all" href="{{ "/posts/" | relURL }}">
+        View all posts <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+  {{ end }}
+
+  {{/* Elsewhere */}}
+  {{ with site.Params.social }}
+  <section class="st-section" aria-labelledby="elsewhere-heading">
+    <h2 class="st-label" id="elsewhere-heading">Elsewhere</h2>
+
+    <ul class="st-list">
+      {{ range . }}
+      <li>
+        <div class="st-line">
+          <a class="st-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+            <span class="st-name">{{ .name }}</span>
+          </a>
+        </div>
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+
+</div>
+
+{{ end }}

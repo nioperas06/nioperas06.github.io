@@ -1,0 +1,43 @@
+
+<!doctype html>
+<html lang="{{ site.Language.Locale | default "en" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ .Description | default site.Params.description }}">
+  <meta name="color-scheme" content="light">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+    >
+
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+
+  <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+</head>
+
+<body>
+  <div class="st-frame">
+
+    <header class="st-head">
+      <h1>
+        <a href="{{ "" | relURL }}">{{ site.Title }}</a>
+      </h1>
+
+      <span class="st-location">
+        <span class="st-location-dot" aria-hidden="true"></span>
+        <span>Hamburg, Germany</span>
+      </span>
+    </header>
+
+    <main class="st-home">
+      {{ block "main" . }}{{ end }}
+    </main>
+
+  </div>
+</body>
+</html>

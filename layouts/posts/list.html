@@ -1,0 +1,63 @@
+{{ define "main" }}
+
+{{ $posts := where site.RegularPages "Section" "posts" }}
+
+<div class="st-archive">
+
+  {{ if gt (len $posts) 0 }}
+
+    {{ range $posts.GroupByDate "2006" "desc" }}
+
+    <section class="st-archive-year" aria-labelledby="year-{{ .Key }}">
+
+      <h2 class="st-label st-archive-year-label" id="year-{{ .Key }}">
+        {{ .Key }}
+      </h2>
+
+      <div class="st-archive-content">
+        <ul class="st-archive-list">
+
+          {{ range .Pages }}
+          <li class="st-archive-item">
+
+            <div class="st-archive-post">
+
+              <div class="st-archive-post-main">
+
+                <a class="st-archive-title" href="{{ .RelPermalink }}">
+                  {{ .LinkTitle }}
+                </a>
+
+                {{ with .Description }}
+                <p class="st-archive-description">
+                  {{ . }}
+                </p>
+                {{ end }}
+
+              </div>
+
+              <time
+                class="st-archive-date"
+                datetime="{{ .Date.Format "2006-01-02" }}">
+                {{ .Date.Format "02/01" }}
+              </time>
+
+            </div>
+
+          </li>
+          {{ end }}
+
+        </ul>
+      </div>
+
+    </section>
+
+    {{ end }}
+
+  {{ else }}
+    <p class="st-archive-empty">No posts yet.</p>
+  {{ end }}
+
+</div>
+
+{{ end }}
