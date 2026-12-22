@@ -57,9 +57,9 @@
 
     ctx.clearRect(0, 0, size, size);
 
-    // Ink rounded background
+    // White rounded background
     roundedRect(0, 0, size, size, 14);
-    ctx.fillStyle = '#20231f';
+    ctx.fillStyle = '#ffffff';
     ctx.fill();
 
     // Bobbing paper boat
@@ -67,10 +67,10 @@
     ctx.translate(32, 31.5 + bobY);
     ctx.rotate(angle);
     ctx.translate(-32, -34);
-    polygon([[32, 13], [20, 36], [32, 36]], '#fcfbf8');
-    polygon([[32, 13], [32, 36], [44, 36]], '#dde2dc');
-    polygon([[10, 29.5], [32, 34.5], [32, 44], [18.5, 44]], '#fcfbf8');
-    polygon([[54, 29.5], [32, 34.5], [32, 44], [45.5, 44]], '#cfd6ce');
+    polygon([[32, 13], [20, 36], [32, 36]], '#20231f');
+    polygon([[32, 13], [32, 36], [44, 36]], '#4f564d');
+    polygon([[10, 29.5], [32, 34.5], [32, 44], [18.5, 44]], '#20231f');
+    polygon([[54, 29.5], [32, 34.5], [32, 44], [45.5, 44]], '#3c423a');
     ctx.restore();
 
     // Swaying sage-green wave

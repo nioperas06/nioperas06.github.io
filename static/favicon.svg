@@ -3,20 +3,20 @@
     .boat {
       transform-box: fill-box;
       transform-origin: 50% 70%;
-      animation: bob 3.2s ease-in-out infinite;
+      animation: bob 2.4s ease-in-out infinite;
     }
     .wave {
       transform-box: fill-box;
       transform-origin: 50% 50%;
-      animation: sway 3.2s ease-in-out infinite;
+      animation: sway 2.4s ease-in-out infinite;
     }
     @keyframes bob {
-      0%, 100% { transform: translateY(0px) rotate(-4deg); }
-      50%      { transform: translateY(-2.4px) rotate(4deg); }
+      0%, 100% { transform: translateY(0px) rotate(-6deg); }
+      50%      { transform: translateY(-3.2px) rotate(6deg); }
     }
     @keyframes sway {
-      0%, 100% { transform: translateX(-1.2px) translateY(0.4px); }
-      50%      { transform: translateX(1.2px) translateY(-0.4px); }
+      0%, 100% { transform: translateX(-1.6px) translateY(0.6px); }
+      50%      { transform: translateX(1.6px) translateY(-0.6px); }
     }
     @media (prefers-reduced-motion: reduce) {
       .boat, .wave {
@@ -27,15 +27,15 @@
       }
     }
   </style>
-  <rect width="64" height="64" rx="14" fill="#20231f"/>
+  <rect width="64" height="64" rx="14" fill="#ffffff"/>
   <g transform="translate(0 -2.5)">
     <g class="boat">
       <!-- Folded paper sail (overlaps hull seam cleanly) -->
-      <polygon points="32,13 20,36 32,36" fill="#fcfbf8"/>
-      <polygon points="32,13 32,36 44,36" fill="#dde2dc"/>
+      <polygon points="32,13 20,36 32,36" fill="#20231f"/>
+      <polygon points="32,13 32,36 44,36" fill="#4f564d"/>
       <!-- Paper boat hull -->
-      <polygon points="10,29.5 32,34.5 32,44 18.5,44" fill="#fcfbf8"/>
-      <polygon points="54,29.5 32,34.5 32,44 45.5,44" fill="#cfd6ce"/>
+      <polygon points="10,29.5 32,34.5 32,44 18.5,44" fill="#20231f"/>
+      <polygon points="54,29.5 32,34.5 32,44 45.5,44" fill="#3c423a"/>
     </g>
   </g>
   <!-- Playful sage-green wave -->
