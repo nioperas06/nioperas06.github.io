@@ -4,7 +4,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{{ .Description | default site.Params.description }}">
   <meta name="color-scheme" content="light">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,18 +14,32 @@
     rel="stylesheet"
     >
 
-  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  {{ partial "seo.html" . }}
+
+  <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="48x48">
+  <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+  <link rel="icon" href="{{ "favicon-32x32.png" | relURL }}" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+  <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
+  <meta name="theme-color" content="#fcfbf8">
 
   <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+  <script src="{{ "js/favicon.js" | relURL }}" defer></script>
 </head>
 
 <body>
   <div class="st-frame">
 
     <header class="st-head">
-      <h1>
+      {{ if .IsHome }}
+      <h1 class="st-brand">
         <a href="{{ "" | relURL }}">{{ site.Title }}</a>
       </h1>
+      {{ else }}
+      <p class="st-brand">
+        <a href="{{ "" | relURL }}">{{ site.Title }}</a>
+      </p>
+      {{ end }}
 
       <span class="st-location">
         <span class="st-location-dot" aria-hidden="true"></span>

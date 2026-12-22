@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .boat {
+      transform-box: fill-box;
+      transform-origin: 50% 70%;
+      animation: bob 3.2s ease-in-out infinite;
+    }
+    .wave {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: sway 3.2s ease-in-out infinite;
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50%      { transform: translateY(-2.4px) rotate(4deg); }
+    }
+    @keyframes sway {
+      0%, 100% { transform: translateX(-1.2px) translateY(0.4px); }
+      50%      { transform: translateX(1.2px) translateY(-0.4px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .boat, .wave {
+        animation: none;
+      }
+      .boat {
+        transform: rotate(-4deg);
+      }
+    }
+  </style>
+  <rect width="64" height="64" rx="14" fill="#20231f"/>
+  <g transform="translate(0 -2.5)">
+    <g class="boat">
+      <!-- Folded paper sail (overlaps hull seam cleanly) -->
+      <polygon points="32,13 20,36 32,36" fill="#fcfbf8"/>
+      <polygon points="32,13 32,36 44,36" fill="#dde2dc"/>
+      <!-- Paper boat hull -->
+      <polygon points="10,29.5 32,34.5 32,44 18.5,44" fill="#fcfbf8"/>
+      <polygon points="54,29.5 32,34.5 32,44 45.5,44" fill="#cfd6ce"/>
+    </g>
+  </g>
+  <!-- Playful sage-green wave -->
+  <path
+    class="wave"
+    d="M 11 47 Q 18 42 25 47 T 39 47 T 53 47"
+    fill="none"
+    stroke="#64796b"
+    stroke-width="4.6"
+    stroke-linecap="round"
+  />
+</svg>

@@ -1,0 +1,88 @@
+(() => {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (/Firefox/i.test(navigator.userAgent)) return;
+
+  const size = 64;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let link = document.getElementById('animated-favicon');
+  if (!link) {
+    link = document.createElement('link');
+    link.id = 'animated-favicon';
+    link.rel = 'icon';
+    link.type = 'image/png';
+    document.head.appendChild(link);
+  }
+
+  function roundedRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function polygon(pts, fill) {
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+  }
+
+  const start = performance.now();
+  const period = 3200;
+
+  function draw(now) {
+    const t = ((now - start) % period) / period;
+    const wave = (1 - Math.cos(t * Math.PI * 2)) / 2; // smooth 0 -> 1 -> 0
+    const bobY = -2.4 * wave;
+    const angle = ((-4 + 8 * wave) * Math.PI) / 180;
+    const swayX = -1.2 + 2.4 * wave;
+    const swayY = 0.4 - 0.8 * wave;
+
+    ctx.clearRect(0, 0, size, size);
+
+    // Ink rounded background
+    roundedRect(0, 0, size, size, 14);
+    ctx.fillStyle = '#20231f';
+    ctx.fill();
+
+    // Bobbing paper boat
+    ctx.save();
+    ctx.translate(32, 31.5 + bobY);
+    ctx.rotate(angle);
+    ctx.translate(-32, -34);
+    polygon([[32, 13], [20, 36], [32, 36]], '#fcfbf8');
+    polygon([[32, 13], [32, 36], [44, 36]], '#dde2dc');
+    polygon([[10, 29.5], [32, 34.5], [32, 44], [18.5, 44]], '#fcfbf8');
+    polygon([[54, 29.5], [32, 34.5], [32, 44], [45.5, 44]], '#cfd6ce');
+    ctx.restore();
+
+    // Swaying sage-green wave
+    ctx.save();
+    ctx.translate(swayX, swayY);
+    ctx.beginPath();
+    ctx.moveTo(11, 47);
+    ctx.quadraticCurveTo(18, 42, 25, 47);
+    ctx.quadraticCurveTo(32, 52, 39, 47);
+    ctx.quadraticCurveTo(46, 42, 53, 47);
+    ctx.strokeStyle = '#64796b';
+    ctx.lineWidth = 4.6;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+    ctx.restore();
+
+    link.href = canvas.toDataURL('image/png');
+  }
+
+  draw(start);
+  setInterval(() => draw(performance.now()), 120);
+})();

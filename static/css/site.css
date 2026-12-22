@@ -105,7 +105,7 @@ img {
   border-bottom: none;
 }
 
-.st-head h1 {
+.st-head .st-brand {
   display: block;
 
   font-size: var(--st-size);
@@ -114,7 +114,7 @@ img {
   letter-spacing: -0.025em;
 }
 
-.st-head h1::after {
+.st-head .st-brand::after {
   content: "";
   display: block;
 
@@ -126,13 +126,25 @@ img {
   background: var(--st-accent);
 }
 
-.st-head h1 a {
+.st-head .st-brand a {
   text-decoration: none;
   transition: color 160ms ease;
 }
 
-.st-head h1 a:hover {
+.st-head .st-brand a:hover {
   color: var(--st-accent);
+}
+
+.st-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 

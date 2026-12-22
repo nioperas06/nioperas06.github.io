@@ -3,10 +3,20 @@ locale = 'en-US'
 timeZone = 'Europe/Berlin'
 title = 'Junior Gantin'
 enableRobotsTXT = true
+enableGitInfo = true
 disableKinds = ['taxonomy', 'term']
 
 [params]
-description = 'Personal website of Junior Gantin, software engineer in Hamburg, Germany.'
+author = 'Junior Gantin'
+givenName = 'Junior'
+familyName = 'Gantin'
+role = 'Senior Software Engineer'
+location = 'Hamburg, Germany'
+description = 'Junior Gantin is a Senior Software Engineer in Hamburg, Germany, building payment solutions at SCAYLE Payments. Experience at Moneco (YC S22) and AECOM.'
+twitter = '@jgantindev'
+alternateNames = ['nioperas06', 'jgantindev']
+# Optional: add a 1200x630 PNG/JPG under static/images/ and set its path here for rich link previews.
+# ogImage = '/images/og-default.png'
 
 # Work experience
 

@@ -3,6 +3,7 @@
 {{ $posts := where site.RegularPages "Section" "posts" }}
 
 <div class="st-archive">
+  <h1 class="st-visually-hidden">{{ .Title }}</h1>
 
   {{ if gt (len $posts) 0 }}
 
