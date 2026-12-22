@@ -52,5 +52,8 @@
     </main>
 
   </div>
+  {{- if hugo.IsProduction }}
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5fed4132d44d42a0a155dedc09dd3d3e"}'></script><!-- End Cloudflare Web Analytics -->
+  {{- end }}
 </body>
 </html>
