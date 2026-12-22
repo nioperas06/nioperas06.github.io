@@ -16,7 +16,7 @@ description = 'Junior Gantin is a Hamburg-based software engineer working on dat
 twitter = '@jgantindev'
 alternateNames = ['nioperas06', 'jgantindev']
 # Optional: add a 1200x630 PNG/JPG under static/images/ and set its path here for rich link previews.
-# ogImage = '/images/og-default.png'
+ogImage = '/images/og-default.jpg'
 
 # Work experience
 
