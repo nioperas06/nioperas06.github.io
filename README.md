@@ -1,6 +1,6 @@
-# Junior Gantin — Hugo site
+# nioperas06.github.io
 
-A small, theme-free Hugo site. The homepage uses a narrow centered column and a three-part row layout inspired by the supplied Benji Taylor page source: section labels on the left, linked text in the middle, and dates aligned to the right.
+Source for Junior Gantin's GitHub Pages blog
 
 ## Run locally
 
