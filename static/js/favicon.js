@@ -9,12 +9,19 @@
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
+  // Remove competing static icon links so Chromium uses the animated icon
+  // (static HTML still serves favicon.ico/svg/png to crawlers and Firefox).
+  document.querySelectorAll('link[rel~="icon"]').forEach((el) => {
+    if (el.id !== 'animated-favicon') el.remove();
+  });
+
   let link = document.getElementById('animated-favicon');
   if (!link) {
     link = document.createElement('link');
     link.id = 'animated-favicon';
     link.rel = 'icon';
     link.type = 'image/png';
+    link.sizes = `${size}x${size}`;
     document.head.appendChild(link);
   }
 
@@ -38,15 +45,15 @@
   }
 
   const start = performance.now();
-  const period = 3200;
+  const period = 2400;
 
   function draw(now) {
     const t = ((now - start) % period) / period;
     const wave = (1 - Math.cos(t * Math.PI * 2)) / 2; // smooth 0 -> 1 -> 0
-    const bobY = -2.4 * wave;
-    const angle = ((-4 + 8 * wave) * Math.PI) / 180;
-    const swayX = -1.2 + 2.4 * wave;
-    const swayY = 0.4 - 0.8 * wave;
+    const bobY = -3.2 * wave;
+    const angle = ((-6 + 12 * wave) * Math.PI) / 180;
+    const swayX = -1.6 + 3.2 * wave;
+    const swayY = 0.6 - 1.2 * wave;
 
     ctx.clearRect(0, 0, size, size);
 
@@ -84,5 +91,5 @@
   }
 
   draw(start);
-  setInterval(() => draw(performance.now()), 120);
+  setInterval(() => draw(performance.now()), 100);
 })();
